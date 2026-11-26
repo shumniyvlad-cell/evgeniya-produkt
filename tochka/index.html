@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>С мёртвой точки. Коуч Евгения Фомичёва</title>
+<meta name="description" content="Месяц, чтобы сделать дело, которое вы откладываете уже полгода. Индивидуальная работа с коучем Евгенией Фомичёвой.">
+<meta name="theme-color" content="#0F1115">
+<link rel="icon" href="data:,">
+<script>
+  (function () {
+    var d = document.documentElement, on = false;
+    d.classList.add('js');
+    try {
+      var q = new URLSearchParams(location.search).get('motion');
+      if (q === '1') localStorage.setItem('tochka-motion', '1');
+      if (q === '0') localStorage.removeItem('tochka-motion');
+      on = localStorage.getItem('tochka-motion') === '1';
+    } catch (e) {}
+    if (on || matchMedia('(prefers-reduced-motion: no-preference)').matches) d.classList.add('motion');
+  })();
+</script>
+<link rel="preload" href="fonts/montserrat-alternates-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/tochka-hero-1600.webp" imagesrcset="img/tochka-hero-900.webp 900w, img/tochka-hero-1600.webp 1600w" imagesizes="(min-width: 960px) 56vw, 100vw">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="bar__track" aria-hidden="true"><span class="bar__fill" id="barFill"></span></div>
+  <div class="bar__row">
+    <span class="bar__brand">С мёртвой точки</span>
+    <span class="bar__timer" role="timer">Вы здесь уже <b id="timer">0:00</b>, а дело ждёт</span>
+    <span class="bar__pct" aria-hidden="true">Дело сдвинулось на <b id="pct">0%</b></span>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero night" aria-labelledby="h1">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1 id="h1">С мёртвой точки</h1>
+        <p class="hero__sub">Месяц, чтобы сделать дело, которое вы откладываете уже полгода</p>
+        <p class="hero__line">Индивидуальная работа с коучем Евгенией Фомичёвой. Четыре встречи и одно отложенное дело, сдвинутое с места.</p>
+        <div class="hero__cta">
+          <button type="button" class="btn btn--go" data-cta>Записаться на знакомство</button>
+          <button type="button" class="btn btn--ghost" data-cta>Забрать чек-лист бесплатно</button>
+        </div>
+      </div>
+
+      <div class="hero__scene">
+        <img class="hero__img"
+             src="img/tochka-hero-1600.webp"
+             srcset="img/tochka-hero-900.webp 900w, img/tochka-hero-1600.webp 1600w"
+             sizes="(min-width: 960px) 56vw, 100vw"
+             width="1600" height="900"
+             alt="Женщина ночью сидит у ноутбука и листает телефон, на стене за ней стикеры с делами">
+
+        <div class="remind" data-reveal>
+          <div class="card" id="card">
+            <div class="card__head">
+              <span class="card__app" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M8 1.5a4 4 0 0 0-4 4v2.6L2.8 10.4c-.3.5 0 1.1.6 1.1h9.2c.6 0 .9-.6.6-1.1L12 8.1V5.5a4 4 0 0 0-4-4Zm-1.6 11a1.6 1.6 0 0 0 3.2 0Z" fill="currentColor"/></svg>
+              </span>
+              <span>Напоминание</span>
+              <span class="card__now">сейчас</span>
+            </div>
+
+            <label class="card__label" for="task">Дело, которое вы откладываете</label>
+            <input class="card__input" id="task" type="text" value="Сделать сайт" maxlength="48" autocomplete="off" spellcheck="false">
+
+            <div class="card__due">
+              <span class="card__dueLabel">Срок</span>
+              <span class="card__slot" id="slot" aria-live="polite"><span class="card__word">сегодня</span></span>
+            </div>
+
+            <p class="card__count">Отложено: <b id="count">0</b> <span id="countWord">раз</span></p>
+
+            <div class="card__btns">
+              <button type="button" class="btn btn--snooze" id="snooze">Отложить</button>
+              <button type="button" class="btn btn--go" id="start">Начать</button>
+            </div>
+          </div>
+          <p class="remind__hint" id="hint" role="status" hidden>Знакомо? Дело в&nbsp;лени редко. Чаще за&nbsp;откладыванием стоит страх оценки, непонятный первый шаг или чужая цель.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scenes night2" aria-labelledby="h-scenes">
+    <div class="wrap">
+      <h2 id="h-scenes" data-reveal>Знакомо?</h2>
+      <ul class="scenes__list">
+        <li data-reveal>Садитесь за дело и через минуту уже в телефоне.</li>
+        <li data-reveal>Список дел переписывается каждый понедельник, а главное дело переезжает на следующую неделю.</li>
+        <li data-reveal>Ругаете себя за лень, хотя устаёте больше всех.</li>
+        <li data-reveal>Дело маленькое, а давит так, будто огромное.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="month dusk" id="month" aria-labelledby="h-month" tabindex="-1">
+    <div class="wrap month__grid">
+      <h2 id="h-month" class="month__title">Как проходит месяц</h2>
+      <ol class="weeks">
+        <li class="week" data-reveal>
+          <span class="week__n">Неделя 1</span>
+          <h3>Что стоит за откладыванием</h3>
+          <p>Разбираем дело и находим, где застревает: страх оценки, непонятный первый шаг, чужая цель или просто нет сил.</p>
+          <p class="week__try">Проба на неделю: один шаг на 15 минут.</p>
+        </li>
+        <li class="week" data-reveal>
+          <span class="week__n">Неделя 2</span>
+          <h3>Шаги по размеру</h3>
+          <p>Режем дело на куски, которые реально сделать за вечер. Самый страшный кусок репетируем прямо на сессии.</p>
+        </li>
+        <li class="week" data-reveal>
+          <span class="week__n">Неделя 3</span>
+          <h3>Проба и разбор</h3>
+          <p>Смотрим, что получилось, что сорвалось и почему. Подстраиваем план под вашу настоящую жизнь.</p>
+        </li>
+        <li class="week" data-reveal>
+          <span class="week__n">Неделя 4</span>
+          <h3>Финиш и защита от отката</h3>
+          <p>Дело закрыто или сдвинуто на большую часть. Собираем ваши правила, чтобы не скатиться обратно.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <figure class="morning">
+    <img src="img/tochka-2-1600.webp"
+         srcset="img/tochka-2-900.webp 900w, img/tochka-2-1600.webp 1600w"
+         sizes="100vw" width="1600" height="1200" loading="lazy" decoding="async"
+         alt="Утро: руки пишут план в блокноте рядом с ноутбуком и чашкой кофе">
+  </figure>
+
+  <div class="day" id="day">
+
+    <section class="after" aria-labelledby="h-after">
+      <div class="wrap after__grid">
+        <h2 id="h-after" data-reveal>Через месяц у&nbsp;вас</h2>
+        <ul class="done">
+          <li data-reveal><span class="done__dot" aria-hidden="true"></span>отложенное дело сдвинуто или закрыто</li>
+          <li data-reveal><span class="done__dot" aria-hidden="true"></span>понятно, почему вы откладывали</li>
+          <li data-reveal><span class="done__dot" aria-hidden="true"></span>есть свой способ начинать, когда не хочется</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="who" aria-labelledby="h-who">
+      <div class="wrap who__grid">
+        <div class="who__fit" data-reveal>
+          <h2 id="h-who">Кому подойдёт</h2>
+          <p class="who__lead">Если дело висит месяцами:</p>
+          <ul class="tags">
+            <li>диплом</li><li>сайт</li><li>переезд</li><li>ремонт</li><li>разговор с начальником</li><li>своё дело</li>
+          </ul>
+        </div>
+        <div class="gift" data-reveal>
+          <p class="gift__title">Чек-лист «7 причин, почему я&nbsp;откладываю»</p>
+          <button type="button" class="btn btn--go" data-cta>Забрать чек-лист бесплатно</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="coach" aria-labelledby="h-coach">
+      <div class="wrap">
+        <h2 class="coach__h" id="h-coach">Кто ведёт</h2>
+        <p class="coach__name" data-reveal>Евгения Фомичёва<span class="coach__role">коуч</span></p>
+        <blockquote class="coach__quote" data-reveal>
+          <p>Я начинала совсем не с психологии: училась в техническом вузе на инженера связи. Потом ушла в психологию и много лет вела офлайн-тренинги по методу Колба, прошла обучение НЛП, сейчас работаю как коуч.</p>
+          <p>В моей жизни многое менялось, поэтому я знаю, как это: стоять перед переменой и не понимать, с какой стороны к ней подойти.</p>
+        </blockquote>
+
+        <h3 class="coach__how">Как я работаю</h3>
+        <dl class="how">
+          <div data-reveal>
+            <dt>Опыт, вывод, проба</dt>
+            <dd>Каждая встреча заканчивается маленькой пробой на неделю. На следующей разбираем, что получилось.</dd>
+          </div>
+          <div data-reveal>
+            <dt>Репетиция заранее</dt>
+            <dd>Сложный разговор или первый шаг можно проиграть прямо на сессии, тогда в жизни уже не так страшно.</dd>
+          </div>
+          <div data-reveal>
+            <dt>Вперёд, в решение</dt>
+            <dd>Причины разбираем ровно столько, сколько нужно, чтобы сдвинуться.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="price" id="price" aria-labelledby="h-price">
+      <div class="wrap">
+        <h2 id="h-price">Цены</h2>
+        <div class="price__grid">
+          <article class="pack" data-reveal>
+            <p class="pack__tag">Главный формат</p>
+            <h3 class="pack__name">Пакет «Месяц»</h3>
+            <p class="pack__sum"><span class="nowrap">20 000 ₽</span></p>
+            <ul class="pack__list">
+              <li>4 сессии по 60 минут, раз в неделю</li>
+              <li>чат с Евгенией по будням между встречами</li>
+              <li>задание после каждой встречи</li>
+              <li>итог месяца: ваш план на следующие 3 месяца</li>
+            </ul>
+            <p class="pack__note">В пакете сессия выходит <span class="nowrap">5 000 ₽</span> вместо <span class="nowrap">6 000</span></p>
+            <button type="button" class="btn btn--go" data-cta>Записаться на знакомство</button>
+          </article>
+
+          <div class="other">
+            <div class="opt" data-reveal>
+              <div class="opt__top"><h3>Знакомство</h3><p class="opt__sum">бесплатно</p></div>
+              <p>30 минут онлайн: разберём ваш запрос и поймём, подходит ли вам формат.</p>
+            </div>
+            <div class="opt" data-reveal>
+              <div class="opt__top"><h3>Разовая сессия</h3><p class="opt__sum nowrap">6 000 ₽</p></div>
+              <p>Одна встреча 60 минут на конкретный вопрос.</p>
+            </div>
+            <p class="other__format">Формат: онлайн, Zoom или Telegram.</p>
+          </div>
+        </div>
+
+        <p class="note">Коучинг подходит, когда есть хотя бы немного сил идти вперёд. Если вам плохо уже несколько недель подряд, нарушены сон и аппетит, сначала обратитесь к врачу или психотерапевту.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="wrap foot__row">
+        <p><b>Евгения Фомичёва</b><br>коуч, онлайн</p>
+        <p>2026</p>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__shade" data-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetText" tabindex="-1">
+    <span class="sheet__grip" aria-hidden="true"></span>
+    <p class="sheet__text" id="sheetText">Запись откроется в&nbsp;<span class="nowrap">Telegram-боте</span> Евгении. Подключим сразу после запуска.</p>
+    <button type="button" class="btn btn--go" id="sheetOk">Понятно</button>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

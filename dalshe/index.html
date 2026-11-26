@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Куда дальше: коуч Евгения Фомичёва</title>
+<meta name="description" content="Месяц, чтобы выбрать направление, когда со старым уже закончили. Индивидуальная работа с коучем Евгенией Фомичёвой.">
+<meta name="theme-color" content="#16181B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F6F5F1%27 stroke=%27%23D8433B%27 stroke-width=%276%27/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/dalshe-hero-1600.webp" imagesrcset="img/dalshe-hero-900.webp 900w, img/dalshe-hero-1600.webp 1600w" imagesizes="100vw">
+<link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var flag = false;
+  try {
+    var q = new URLSearchParams(location.search).get('motion');
+    if (q === '1') localStorage.setItem('dalshe-motion', '1');
+    if (q === '0') localStorage.removeItem('dalshe-motion');
+    flag = localStorage.getItem('dalshe-motion') === '1';
+  } catch (e) { flag = /[?&]motion=1/.test(location.search); }
+  var c = document.documentElement.classList;
+  c.add('js');
+  if (flag || matchMedia('(prefers-reduced-motion: no-preference)').matches) c.add('motion');
+})();
+</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <picture class="hero__photo">
+    <source type="image/webp" srcset="img/dalshe-hero-900.webp 900w, img/dalshe-hero-1600.webp 1600w" sizes="100vw">
+    <img src="img/dalshe-hero-1600.webp" width="1600" height="900" fetchpriority="high" alt="Мужчина и женщина в сумерках на пустой остановке, мимо проезжает автобус">
+  </picture>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="topbar wrap">
+    <p class="topbar__name">Евгения Фомичёва<span>коуч</span></p>
+    <button type="button" class="btn btn--ghost topbar__cta" data-cta>Записаться на знакомство</button>
+  </div>
+
+  <div class="hero__grid wrap">
+    <div class="hero__text">
+      <h1>Куда дальше</h1>
+      <p class="hero__sub">Месяц, чтобы выбрать направление, когда со старым уже закончили</p>
+      <p class="hero__line">Индивидуальная работа с коучем Евгенией Фомичёвой. От «не знаю, куда» до первого реального шага.</p>
+      <div class="hero__cta">
+        <button type="button" class="btn" data-cta>Записаться на знакомство</button>
+        <button type="button" class="link" data-cta>Забрать гайд бесплатно</button>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="board">
+        <div class="board__head" aria-hidden="true">
+          <span>Отправления</span>
+          <span class="board__clock" data-clock>--:--</span>
+        </div>
+        <div class="board__cols" aria-hidden="true">
+          <span>№</span><span>Направление</span><span>Через</span>
+        </div>
+        <p class="sr-only">Направления: Своё дело, Новая профессия, Найм, но другой, Партнёрство, Пауза и отдых, Остаться как есть.</p>
+        <ol class="board__rows" aria-hidden="true">
+          <li class="row"><span class="row__num">1</span><span class="row__dest">Своё дело</span><span class="row__time"><span class="row__pre">через </span>2 мин</span></li>
+          <li class="row"><span class="row__num">2</span><span class="row__dest">Новая профессия</span><span class="row__time"><span class="row__pre">через </span>5 мин</span></li>
+          <li class="row"><span class="row__num">3</span><span class="row__dest">Найм, но другой</span><span class="row__time"><span class="row__pre">через </span>9 мин</span></li>
+          <li class="row"><span class="row__num">4</span><span class="row__dest">Партнёрство</span><span class="row__time"><span class="row__pre">через </span>14 мин</span></li>
+        </ol>
+        <p class="board__status" data-status aria-live="polite">Отметьте направления ниже</p>
+      </div>
+
+      <fieldset class="pick">
+        <legend>Соберите свой маршрут: отметьте от одного до трёх направлений</legend>
+        <div class="pick__chips">
+          <button type="button" class="chip" aria-pressed="false" data-dest="Своё дело">Своё дело</button>
+          <button type="button" class="chip" aria-pressed="false" data-dest="Новая профессия">Новая профессия</button>
+          <button type="button" class="chip" aria-pressed="false" data-dest="Найм, но другой">Найм, но другой</button>
+          <button type="button" class="chip" aria-pressed="false" data-dest="Партнёрство">Партнёрство</button>
+          <button type="button" class="chip" aria-pressed="false" data-dest="Пауза и отдых">Пауза и отдых</button>
+          <button type="button" class="chip" aria-pressed="false" data-dest="Остаться как есть">Остаться как есть</button>
+        </div>
+        <a class="btn btn--go" href="#route" data-go>Поехали<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </fieldset>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="scene" aria-label="Сцена">
+    <div class="wrap scene__grid">
+      <p class="scene__lead">Вы ушли с работы, закрыли проект, переехали или просто поняли: так дальше не хочу.</p>
+      <div class="scene__text">
+        <p>Стоите на остановке, а автобусы идут в пять сторон. Своё дело, новая профессия, партнёрство, найм, отдых.</p>
+        <p>Пока есть подушка, можно ждать. Подушка тает, и начинаются резкие решения.</p>
+      </div>
+      <div class="scene__who">
+        <h2>Кому подойдёт</h2>
+        <p>Тем, кто на развилке после работы, бизнеса, переезда или отношений и устал выбирать в голове.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="route" id="route" aria-labelledby="route-title">
+    <div class="wrap route__grid">
+      <div class="route__side">
+        <h2 id="route-title" tabindex="-1">Маршрут месяца: четыре остановки</h2>
+        <p class="ticket" data-ticket hidden><span class="ticket__k">Ваш маршрут</span><span class="ticket__v" data-ticket-v></span></p>
+      </div>
+
+      <div class="line" data-line>
+        <svg class="line__svg" aria-hidden="true"><path class="line__base"/><path class="line__run"/></svg>
+
+        <div class="stn stn--term" data-stn>
+          <span class="dot dot--term" aria-hidden="true">А</span>
+          <p class="stn__term">«Не знаю, куда»</p>
+        </div>
+
+        <article class="stn" data-stn>
+          <span class="dot" aria-hidden="true"></span>
+          <p class="stn__week">Неделя 1</p>
+          <h3>Птица</h3>
+          <p>Смотрим на жизнь сверху: что уже есть, что важно, чего точно не хочется. Собираем карту всех направлений.</p>
+        </article>
+
+        <article class="stn stn--r" data-stn>
+          <span class="dot" aria-hidden="true"></span>
+          <p class="stn__week">Неделя 2</p>
+          <h3>Странница</h3>
+          <p>Убираем лишнее и оставляем <span class="nw">2–3 направления</span>, от которых загораются глаза. Учимся отпускать план, который уже не ваш.</p>
+        </article>
+
+        <article class="stn" data-stn>
+          <span class="dot" aria-hidden="true"></span>
+          <p class="stn__week">Неделя 3</p>
+          <h3>Алхимик</h3>
+          <p>Пробы в жизни: разговор с человеком, который уже так живёт, пробный день, маленький заказ. Страшное проигрываем заранее на сессии.</p>
+        </article>
+
+        <article class="stn stn--r" data-stn>
+          <span class="dot" aria-hidden="true"></span>
+          <p class="stn__week">Неделя 4</p>
+          <h3>Президент</h3>
+          <p>Выбираем одно направление и пишем план на 3 месяца: шаги, сроки, деньги.</p>
+        </article>
+
+        <div class="stn stn--term stn--r" data-stn>
+          <span class="dot dot--term" aria-hidden="true">Б</span>
+          <p class="stn__term">Первый реальный шаг</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrive wrap">
+      <figure class="arrive__photo">
+        <picture>
+          <source type="image/webp" srcset="img/dalshe-2-900.webp 900w, img/dalshe-2-1600.webp 1600w" sizes="(min-width: 960px) 56vw, 100vw">
+          <img src="img/dalshe-2-1600.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Женщина утром уверенно переходит улицу по пешеходному переходу">
+        </picture>
+      </figure>
+      <div class="arrive__text">
+        <h2>Через месяц у вас</h2>
+        <ul class="arrive__list">
+          <li>выбрано одно направление;</li>
+          <li>сделаны первые шаги в жизни;</li>
+          <li>есть план на три месяца.</li>
+        </ul>
+        <button type="button" class="btn" data-cta>Записаться на знакомство</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="gift" aria-labelledby="gift-title">
+    <div class="wrap gift__in">
+      <span class="gift__plate" aria-hidden="true">5</span>
+      <div class="gift__body">
+        <h2 id="gift-title">Гайд «Карта развилки: 5 вопросов, чтобы понять, куда дальше»</h2>
+        <button type="button" class="btn btn--light" data-cta>Забрать гайд бесплатно</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="host" aria-labelledby="host-title">
+    <div class="wrap host__grid">
+      <div class="host__id">
+        <p class="eyebrow">Кто ведёт</p>
+        <h2 id="host-title">Евгения Фомичёва</h2>
+        <p class="host__role">коуч</p>
+        <ol class="path" aria-label="Путь Евгении">
+          <li>Технический вуз, инженер связи</li>
+          <li>Психология</li>
+          <li><span class="nw">Офлайн-тренинги</span> по методу Колба</li>
+          <li>Обучение НЛП</li>
+          <li>Коуч</li>
+        </ol>
+      </div>
+      <div class="host__words">
+        <blockquote class="host__quote">
+          <p>«Я начинала совсем не с психологии: училась в техническом вузе на инженера связи. Потом ушла в психологию и много лет вела <span class="nw">офлайн-тренинги</span> по методу Колба, прошла обучение НЛП, сейчас работаю как коуч. В моей жизни многое менялось, поэтому я знаю, как это: стоять перед переменой и не понимать, с какой стороны к ней подойти.»</p>
+        </blockquote>
+        <h3 class="legend__title">Как я работаю</h3>
+        <dl class="legend">
+          <div class="legend__item">
+            <dt><svg class="legend__sym" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h44" stroke="#D8433B" stroke-width="6"/><circle cx="24" cy="12" r="8" fill="#F6F5F1" stroke="#D8433B" stroke-width="5"/></svg>Опыт, вывод, проба</dt>
+            <dd>Каждая встреча заканчивается маленькой пробой на неделю. На следующей разбираем, что получилось.</dd>
+          </div>
+          <div class="legend__item">
+            <dt><svg class="legend__sym" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h44" stroke="#D8433B" stroke-width="6" stroke-dasharray="7 5"/></svg>Репетиция заранее</dt>
+            <dd>Сложный разговор или первый шаг можно проиграть прямо на сессии, тогда в жизни уже не так страшно.</dd>
+          </div>
+          <div class="legend__item">
+            <dt><svg class="legend__sym" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h38" stroke="#D8433B" stroke-width="6"/><path d="M32 3l12 9-12 9" fill="none" stroke="#D8433B" stroke-width="5" stroke-linejoin="round"/></svg>Вперёд, в решение</dt>
+            <dd>Причины разбираем ровно столько, сколько нужно, чтобы сдвинуться.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="price" id="price" aria-labelledby="price-title">
+    <div class="wrap">
+      <h2 id="price-title">Сколько стоит</h2>
+      <div class="price__grid">
+        <article class="pass">
+          <h3>Пакет «Месяц»</h3>
+          <p class="pass__sum">20 000 ₽</p>
+          <ul class="pass__list">
+            <li>4 сессии по 60 минут, раз в неделю;</li>
+            <li>чат с Евгенией по будням между встречами;</li>
+            <li>задание после каждой встречи;</li>
+            <li>итог месяца: ваш план на следующие 3 месяца.</li>
+          </ul>
+          <p class="pass__note">В пакете сессия выходит 5 000 ₽ вместо 6&nbsp;000</p>
+          <button type="button" class="btn" data-cta>Записаться на знакомство</button>
+        </article>
+        <div class="price__side">
+          <article class="tier">
+            <h3>Знакомство</h3>
+            <p class="tier__sum">бесплатно</p>
+            <p>30 минут онлайн: разберём ваш запрос и поймём, подходит ли вам формат.</p>
+          </article>
+          <article class="tier">
+            <h3>Разовая сессия</h3>
+            <p class="tier__sum">6 000 ₽</p>
+            <p>Одна встреча 60 минут на конкретный вопрос.</p>
+          </article>
+          <p class="price__format">Формат: онлайн, Zoom или Telegram.</p>
+        </div>
+      </div>
+      <p class="note"><b>Важно.</b> Коучинг подходит, когда есть хотя бы немного сил идти вперёд. Если вам плохо уже несколько недель подряд, нарушены сон и аппетит, сначала обратитесь к врачу или психотерапевту.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>Евгения Фомичёва<br>коуч, онлайн</p>
+    <p>2026</p>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__scrim" data-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-text">
+    <span class="sheet__grip" aria-hidden="true"></span>
+    <p class="sheet__text" id="sheet-text">Запись откроется в <span class="nw">Telegram-боте</span> Евгении. Подключим сразу после запуска.</p>
+    <button type="button" class="btn sheet__ok" data-close>Понятно</button>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

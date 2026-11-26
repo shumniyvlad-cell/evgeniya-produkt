@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Батарейка, коуч Евгения Фомичёва</title>
+<meta name="description" content="Месяц, чтобы вернуть силы на работу, дом и себя. Индивидуальная работа с коучем Евгенией Фомичёвой.">
+<meta name="theme-color" content="#1C1B22">
+<link rel="preload" href="fonts/nunito-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/batareyka-hero-1600.webp" imagesrcset="img/batareyka-hero-900.webp 900w, img/batareyka-hero-1600.webp 1600w" imagesizes="100vw">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%273%27 y=%279%27 width=%2723%27 height=%2714%27 rx=%274%27 fill=%27none%27 stroke=%27%2316181A%27 stroke-width=%273%27/%3E%3Crect x=%2727%27 y=%2713%27 width=%273%27 height=%276%27 rx=%271%27 fill=%27%2316181A%27/%3E%3Crect x=%277%27 y=%2713%27 width=%2715%27 height=%276%27 rx=%271.5%27 fill=%27%232E9E66%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+  /* движение: системная настройка или флаг ?motion=1 (запоминается), ?motion=0 сбрасывает */
+  (function () {
+    var on = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    try {
+      var q = new URLSearchParams(location.search).get('motion');
+      if (q === '1') localStorage.setItem('motion', '1');
+      if (q === '0') localStorage.removeItem('motion');
+      if (localStorage.getItem('motion') === '1') on = true;
+    } catch (e) {}
+    if (on) document.documentElement.classList.add('motion');
+  })();
+</script>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"><div class="sky-dawn"></div><div class="sky-morning"></div></div>
+
+<div class="meter" aria-hidden="true">
+  <div class="meter-body"><div class="meter-fill"><i class="f-red"></i><i class="f-peach"></i><i class="f-green"></i></div></div>
+  <p class="meter-num"><b>5</b>%</p>
+  <p class="meter-label">только лечь</p>
+</div>
+
+<header class="hero is-dark" id="top" data-level="5" data-label="только лечь">
+  <img class="hero-img" src="img/batareyka-hero-1600.webp" srcset="img/batareyka-hero-900.webp 900w, img/batareyka-hero-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Уставшая женщина вечером лежит на диване, на полу разбросаны детские игрушки" fetchpriority="high">
+  <div class="hero-scrim"></div>
+  <div class="wrap hero-in">
+    <p class="lvl lvl-red"><span class="bat" style="--l:.05"><i></i></span><b>5%</b> только лечь</p>
+    <h1>Батарейка</h1>
+    <p class="hero-sub">Месяц, чтобы вернуть силы на работу, дом и себя</p>
+    <p class="hero-line">Индивидуальная работа с коучем Евгенией Фомичёвой. Для тех, кто выгорел на работе, а хуже стало и дома.</p>
+    <p class="live" id="live"><span class="bat bat-live" id="liveBat" hidden><i></i></span><span id="liveText">Телефон вы заряжаете каждый вечер. А себя?</span></p>
+    <div class="actions">
+      <button class="btn btn-go" type="button" data-cta>Записаться на знакомство</button>
+      <a class="btn btn-ghost" href="#test">Пройти тест</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="scene is-dark" id="scene" data-level="20" data-label="живу на автомате" aria-label="Знакомо">
+  <div class="wrap">
+    <p class="lvl lvl-red rv"><span class="bat" style="--l:.2"><i></i></span><b>20%</b> живу на автомате</p>
+    <div class="scene-text">
+      <p class="rv">Сил хватает до обеда. Вечером только лечь и листать.</p>
+      <p class="rv">В выходные отсыпаетесь и чувствуете вину, что ничего не сделали.</p>
+      <p class="rv">Выгорели на работе, а хуже <span class="nw">почему-то</span> стало дома.</p>
+      <p class="scene-key rv">Всё связано: <span class="nw">где-то</span> утекает, и проседает везде.</p>
+    </div>
+  </div>
+</section>
+
+<section class="test" id="test" data-level="50" data-label="держусь">
+  <div class="wrap">
+    <div class="quiz rv" id="quiz">
+      <p class="lvl lvl-peach"><span class="bat" style="--l:.5"><i></i></span><b>50%</b> держусь</p>
+
+      <div class="q-screen" data-screen="start">
+        <h2>На сколько вы заряжены</h2>
+        <p class="q-intro">Шесть утверждений, на каждое ответ «да», «иногда» или «нет».</p>
+        <button class="btn btn-go" type="button" id="qStart">Пройти тест</button>
+      </div>
+
+      <div class="q-screen" data-screen="q" hidden>
+        <div class="q-prog">
+          <span class="q-count"><b id="qNum">1</b>/6</span>
+          <span class="q-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <p class="q-text" id="qText" tabindex="-1" aria-live="polite"></p>
+        <div class="q-answers">
+          <button type="button" class="q-a" data-v="0">Да</button>
+          <button type="button" class="q-a" data-v="50">Иногда</button>
+          <button type="button" class="q-a" data-v="100">Нет</button>
+        </div>
+      </div>
+
+      <div class="q-screen" data-screen="result" hidden>
+        <h2 class="res-cap" id="resCap" tabindex="-1">Ваш заряд</h2>
+        <p class="res-num"><span id="resNum">0</span>%</p>
+        <div class="res-bat" aria-hidden="true"><div class="res-fill" id="resFill"></div></div>
+        <ol class="res-scale" id="resScale">
+          <li data-l="100"><b>100%</b> хватает на работу, дом и себя</li>
+          <li data-l="80"><b>80%</b> есть силы на своё</li>
+          <li data-l="50"><b>50%</b> держусь</li>
+          <li data-l="20"><b>20%</b> живу на автомате</li>
+          <li data-l="5"><b>5%</b> только лечь</li>
+        </ol>
+        <p class="res-note">Тест ничего не диагностирует, это повод поговорить. Разберём ваш заряд на бесплатном знакомстве.</p>
+        <div class="actions">
+          <button class="btn btn-go" type="button" data-cta>Записаться на знакомство</button>
+          <button class="btn btn-line" type="button" id="qAgain">Пройти заново</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="month" id="month" data-level="80" data-label="есть силы на своё">
+  <div class="wrap month-grid">
+    <div class="month-head rv">
+      <p class="lvl lvl-green"><span class="bat" style="--l:.8"><i></i></span><b>80%</b> есть силы на своё</p>
+      <h2>Как проходит месяц</h2>
+      <p class="month-lead">Четыре сессии по 60 минут, раз в неделю. После каждой встречи задание.</p>
+    </div>
+    <ol class="weeks">
+      <li class="week rv">
+        <span class="cells" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+        <div>
+          <p class="week-n">Неделя 1</p>
+          <h3>Куда утекает заряд</h3>
+          <p>Разбираем неделю по часам и людям: что заряжает, что сливает. Одна маленькая перемена на неделю.</p>
+        </div>
+      </li>
+      <li class="week rv">
+        <span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>
+        <div>
+          <p class="week-n">Неделя 2</p>
+          <h3>Границы</h3>
+          <p>Учимся говорить «нет» без чувства вины. Разговор, которого вы избегаете, репетируем на сессии.</p>
+        </div>
+      </li>
+      <li class="week rv">
+        <span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+        <div>
+          <p class="week-n">Неделя 3</p>
+          <h3>Свой ритм</h3>
+          <p>Работа, дом, отдых и вы сами: собираем неделю, в которой есть место всему.</p>
+        </div>
+      </li>
+      <li class="week rv">
+        <span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        <div>
+          <p class="week-n">Неделя 4</p>
+          <h3>Запас прочности</h3>
+          <p>Что делать, когда снова накроет. Свой план на тяжёлые дни.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="after" id="after" data-level="100" data-label="хватает на работу, дом и себя">
+  <div class="wrap after-grid">
+    <figure class="after-photo rv">
+      <img src="img/batareyka-2-1600.webp" srcset="img/batareyka-2-900.webp 900w, img/batareyka-2-1600.webp 1600w" sizes="(min-width: 900px) 56vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Женщина утром идёт по осеннему парку со стаканом чая и улыбается">
+    </figure>
+    <div class="after-text rv">
+      <p class="lvl lvl-green"><span class="bat" style="--l:1"><i></i></span><b>100%</b> хватает на работу, дом и себя</p>
+      <h2>Через месяц у вас</h2>
+      <ul class="gains">
+        <li>сил хватает не только до обеда;</li>
+        <li>дом перестаёт быть второй работой;</li>
+        <li>есть план на дни, когда снова накрывает.</li>
+      </ul>
+      <button class="btn btn-go" type="button" data-cta>Записаться на знакомство</button>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="who">
+  <div class="wrap">
+    <h2 class="who-h rv">Кто ведёт</h2>
+    <p class="who-name rv">Евгения Фомичёва<span>коуч</span></p>
+    <div class="who-grid">
+      <blockquote class="who-quote rv">
+        <p>Я начинала совсем не с психологии: училась в техническом вузе на инженера связи. Потом ушла в психологию и много лет вела <span class="nw">офлайн-тренинги</span> по методу Колба, прошла обучение НЛП, сейчас работаю как коуч.</p>
+        <p>В моей жизни многое менялось, поэтому я знаю, как это: стоять перед переменой и не понимать, с какой стороны к ней подойти.</p>
+      </blockquote>
+      <div class="how rv">
+        <h3>Как я работаю</h3>
+        <dl>
+          <dt>Опыт, вывод, проба</dt>
+          <dd>Каждая встреча заканчивается маленькой пробой на неделю. На следующей разбираем, что получилось.</dd>
+          <dt>Репетиция заранее</dt>
+          <dd>Сложный разговор или первый шаг можно проиграть прямо на сессии, тогда в жизни уже не так страшно.</dd>
+          <dt>Вперёд, в решение</dt>
+          <dd>Причины разбираем ровно столько, сколько нужно, чтобы сдвинуться.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="wrap">
+    <h2 class="rv">Цены</h2>
+    <div class="price-grid">
+      <article class="price price-main rv">
+        <span class="bat bat-big" style="--l:1" aria-hidden="true"><i></i></span>
+        <h3>Пакет «Месяц»</h3>
+        <p class="sum">20 000 ₽</p>
+        <ul>
+          <li>4 сессии по 60 минут, раз в неделю;</li>
+          <li>чат с Евгенией по будням между встречами;</li>
+          <li>задание после каждой встречи;</li>
+          <li>итог месяца: ваш план на следующие 3 месяца.</li>
+        </ul>
+        <p class="save">В пакете сессия выходит 5 000 ₽ вместо 6 000</p>
+        <button class="btn btn-go" type="button" data-cta>Записаться на знакомство</button>
+      </article>
+      <article class="price rv">
+        <h3>Знакомство</h3>
+        <p class="sum">бесплатно</p>
+        <p>30 минут онлайн: разберём ваш запрос и поймём, подходит ли вам формат.</p>
+        <button class="btn btn-line" type="button" data-cta>Записаться на знакомство</button>
+      </article>
+      <article class="price rv">
+        <h3>Разовая сессия</h3>
+        <p class="sum">6 000 ₽</p>
+        <p>Одна встреча 60 минут на конкретный вопрос.</p>
+      </article>
+    </div>
+    <p class="format rv">Формат: онлайн, Zoom или Telegram.</p>
+  </div>
+</section>
+
+<aside class="note">
+  <div class="wrap">
+    <p><b>Важно.</b> Коучинг подходит, когда есть хотя бы немного сил идти вперёд. Если вам плохо уже несколько недель подряд, нарушены сон и аппетит, сначала обратитесь к врачу или психотерапевту.</p>
+  </div>
+</aside>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Евгения Фомичёва</b><br>коуч, онлайн</p>
+    <p>2026</p>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetText">
+    <span class="sheet-grip" aria-hidden="true"></span>
+    <p id="sheetText">Запись откроется в <span class="nw">Telegram-боте</span> Евгении. Подключим сразу после запуска.</p>
+    <button class="btn btn-go" type="button" data-close id="sheetOk">Понятно</button>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

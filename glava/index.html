@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Новая глава. Евгения Фомичёва, коуч</title>
+<meta name="description" content="Месяц для женщин 45+, чтобы найти своё и начать жить для себя. Индивидуальная работа с коучем Евгенией Фомичёвой.">
+<meta name="theme-color" content="#F3EDE4">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/spectral-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/open-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/glava-hero-1600.webp" imagesrcset="img/glava-hero-900.webp 900w, img/glava-hero-1600.webp 1600w" imagesizes="(min-width: 860px) 96vw, 125vw">
+<link rel="stylesheet" href="style.css">
+<script>
+  // флаг движения ставим до отрисовки, чтобы не было вспышки
+  (function () {
+    var d = document.documentElement, on = false;
+    d.classList.add('js');
+    try {
+      var p = new URLSearchParams(location.search).get('motion');
+      if (p === '1') localStorage.setItem('glava-motion', '1');
+      if (p === '0') localStorage.removeItem('glava-motion');
+      on = localStorage.getItem('glava-motion') === '1';
+    } catch (e) { on = new URLSearchParams(location.search).get('motion') === '1'; }
+    if (on || matchMedia('(prefers-reduced-motion: no-preference)').matches) d.classList.add('motion');
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<main id="main">
+
+  <!-- Разворот: первый экран -->
+  <section class="spread" aria-labelledby="title">
+    <div class="spread__book">
+      <figure class="page page--left">
+        <img class="page__photo"
+             src="img/glava-hero-1600.webp"
+             srcset="img/glava-hero-900.webp 900w, img/glava-hero-1600.webp 1600w"
+             sizes="(min-width: 860px) 96vw, 125vw"
+             width="1600" height="900"
+             alt="Женщина с проседью в белой рубашке сидит у окна с чашкой чая и открытым блокнотом и улыбается">
+      </figure>
+      <div class="page page--right">
+        <p class="runhead">Глава вторая</p>
+        <h1 id="title" class="hero__title">Новая глава</h1>
+        <p class="hero__lead">Месяц для женщин&nbsp;45+, чтобы найти своё и&nbsp;начать жить для себя</p>
+        <p class="hero__line">Индивидуальная работа с&nbsp;коучем Евгенией Фомичёвой.</p>
+        <div class="hero__actions">
+          <a class="btn btn--main" href="#zapis" data-cta>Записаться на знакомство</a>
+          <a class="btn btn--quiet" href="#zapis" data-cta>Забрать гайд бесплатно</a>
+        </div>
+        <p class="folio" aria-hidden="true">II</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Сцена: глава первая, которую уже прожили -->
+  <section class="scene wrap" aria-labelledby="scene-h">
+    <h2 id="scene-h" class="runhead runhead--left">Глава первая</h2>
+    <p class="scene__text"><span class="dropcap">Д</span>ети выросли. Работа идёт сама собой или давно не&nbsp;радует. Всю жизнь для детей, для мужа, для работы. А&nbsp;для себя что?</p>
+    <p class="scene__text scene__text--turn">Хочется своего, но&nbsp;в&nbsp;голове сразу: «поздно», «не&nbsp;получится», «что скажут».</p>
+  </section>
+
+  <!-- Оглавление месяца -->
+  <section class="toc wrap" aria-labelledby="toc-h">
+    <figure class="epigraph">
+      <blockquote>
+        <p>«Я сама начинала совсем не&nbsp;с&nbsp;психологии, училась на&nbsp;инженера связи. Поэтому знаю: новую главу можно начать, когда кажется, что книга уже написана.»</p>
+      </blockquote>
+      <figcaption>Евгения Фомичёва</figcaption>
+    </figure>
+
+    <div class="toc__sheet">
+      <h2 id="toc-h" class="toc__title">Оглавление</h2>
+
+      <ol class="chapters">
+        <li>
+          <button class="chapter" type="button" aria-expanded="false" aria-controls="ch1-back">
+            <span class="chapter__inner">
+              <span class="face face--front">
+                <span class="chapter__row">
+                  <span class="chapter__name"><span class="chapter__num">Глава 1.</span> Что моё</span>
+                  <span class="leader" aria-hidden="true"></span>
+                  <span class="chapter__week">неделя 1</span>
+                </span>
+                <span class="chapter__turn" aria-hidden="true">
+                  <span class="chapter__turnicon"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>перевернуть
+                </span>
+              </span>
+              <span class="face face--back" id="ch1-back">
+                <span class="chapter__backhead"><span class="chapter__num">Глава 1.</span> Что моё</span>
+                <span class="chapter__text">Вспоминаем, что вы любили до&nbsp;того, как стали жить для всех. Смотрим на&nbsp;жизнь сверху и&nbsp;собираем всё, что откликается.</span>
+                <span class="chapter__week">неделя 1</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="chapter" type="button" aria-expanded="false" aria-controls="ch2-back">
+            <span class="chapter__inner">
+              <span class="face face--front">
+                <span class="chapter__row">
+                  <span class="chapter__name"><span class="chapter__num">Глава 2.</span> Страхи по&nbsp;именам</span>
+                  <span class="leader" aria-hidden="true"></span>
+                  <span class="chapter__week">неделя 2</span>
+                </span>
+                <span class="chapter__turn" aria-hidden="true">
+                  <span class="chapter__turnicon"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>перевернуть
+                </span>
+              </span>
+              <span class="face face--back" id="ch2-back">
+                <span class="chapter__backhead"><span class="chapter__num">Глава 2.</span> Страхи по&nbsp;именам</span>
+                <span class="chapter__text">«Поздно», «засмеют», «не&nbsp;потяну»: разбираем каждый и&nbsp;проигрываем на&nbsp;сессии.</span>
+                <span class="chapter__week">неделя 2</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="chapter" type="button" aria-expanded="false" aria-controls="ch3-back">
+            <span class="chapter__inner">
+              <span class="face face--front">
+                <span class="chapter__row">
+                  <span class="chapter__name"><span class="chapter__num">Глава 3.</span> Пробы</span>
+                  <span class="leader" aria-hidden="true"></span>
+                  <span class="chapter__week">неделя 3</span>
+                </span>
+                <span class="chapter__turn" aria-hidden="true">
+                  <span class="chapter__turnicon"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>перевернуть
+                </span>
+              </span>
+              <span class="face face--back" id="ch3-back">
+                <span class="chapter__backhead"><span class="chapter__num">Глава 3.</span> Пробы</span>
+                <span class="chapter__text">Одно новое дело в&nbsp;реальной жизни: занятие, курс, подработка, проект. Без обязательств, просто попробовать.</span>
+                <span class="chapter__week">неделя 3</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="chapter" type="button" aria-expanded="false" aria-controls="ch4-back">
+            <span class="chapter__inner">
+              <span class="face face--front">
+                <span class="chapter__row">
+                  <span class="chapter__name"><span class="chapter__num">Глава 4.</span> План новой главы</span>
+                  <span class="leader" aria-hidden="true"></span>
+                  <span class="chapter__week">неделя 4</span>
+                </span>
+                <span class="chapter__turn" aria-hidden="true">
+                  <span class="chapter__turnicon"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>перевернуть
+                </span>
+              </span>
+              <span class="face face--back" id="ch4-back">
+                <span class="chapter__backhead"><span class="chapter__num">Глава 4.</span> План новой главы</span>
+                <span class="chapter__text">Что оставляем, что пробуем дальше, первые шаги на&nbsp;три месяца.</span>
+                <span class="chapter__week">неделя 4</span>
+              </span>
+            </span>
+          </button>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Через месяц -->
+  <section class="after wrap" aria-labelledby="after-h">
+    <figure class="after__photo reveal">
+      <img src="img/glava-2-1600.webp"
+           srcset="img/glava-2-900.webp 900w, img/glava-2-1600.webp 1600w"
+           sizes="(min-width: 860px) 46vw, 100vw"
+           width="1600" height="1200" loading="lazy" decoding="async"
+           alt="Три женщины смеются за гончарным кругом на занятии керамикой">
+    </figure>
+    <div class="after__body reveal">
+      <h2 id="after-h" class="h2">Через месяц у&nbsp;вас</h2>
+      <ul class="after__list">
+        <li>понятно, чем хочется заниматься;</li>
+        <li>первый шаг в&nbsp;новое уже сделан;</li>
+        <li>страхи названы и&nbsp;больше не&nbsp;решают за&nbsp;вас.</li>
+      </ul>
+      <a class="btn btn--main" href="#zapis" data-cta>Записаться на знакомство</a>
+    </div>
+  </section>
+
+  <!-- Кто ведёт -->
+  <section class="author wrap" aria-labelledby="author-h">
+    <div class="author__head reveal">
+      <p class="author__role">Ведёт</p>
+      <h2 id="author-h" class="author__name">Евгения Фомичёва</h2>
+      <p class="author__sub">коуч</p>
+    </div>
+    <div class="author__story reveal">
+      <p>Я&nbsp;начинала совсем не&nbsp;с&nbsp;психологии: училась в&nbsp;техническом вузе на&nbsp;инженера связи. Потом ушла в&nbsp;психологию и&nbsp;много лет вела <span class="nw">офлайн-тренинги</span> по&nbsp;методу Колба, прошла обучение НЛП, сейчас работаю как коуч.</p>
+      <p>В&nbsp;моей жизни многое менялось, поэтому я&nbsp;знаю, как это: стоять перед переменой и&nbsp;не&nbsp;понимать, с&nbsp;какой стороны к&nbsp;ней подойти.</p>
+    </div>
+    <div class="author__how reveal">
+      <h3 class="author__howtitle">Как я&nbsp;работаю</h3>
+      <dl class="how">
+        <div class="how__item">
+          <dt>Опыт, вывод, проба.</dt>
+          <dd>Каждая встреча заканчивается маленькой пробой на&nbsp;неделю. На&nbsp;следующей разбираем, что получилось.</dd>
+        </div>
+        <div class="how__item">
+          <dt>Репетиция заранее.</dt>
+          <dd>Сложный разговор или первый шаг можно проиграть прямо на&nbsp;сессии, тогда в&nbsp;жизни уже не&nbsp;так страшно.</dd>
+        </div>
+        <div class="how__item">
+          <dt>Вперёд, в&nbsp;решение.</dt>
+          <dd>Причины разбираем ровно столько, сколько нужно, чтобы сдвинуться.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Закладка: гайд -->
+  <aside class="bookmark wrap" aria-labelledby="guide-h">
+    <div class="bookmark__card reveal">
+      <svg class="bookmark__ribbon" viewBox="0 0 28 44" width="28" height="44" aria-hidden="true"><path d="M0 0h28v44l-14-10L0 44z" fill="currentColor"/></svg>
+      <h2 id="guide-h" class="bookmark__title">Гайд «10&nbsp;вопросов себе после&nbsp;45»</h2>
+      <a class="btn btn--quiet" href="#zapis" data-cta>Забрать гайд бесплатно</a>
+    </div>
+  </aside>
+
+  <!-- Цены -->
+  <section class="prices wrap" id="prices" aria-labelledby="prices-h">
+    <h2 id="prices-h" class="h2">Форматы и&nbsp;цены</h2>
+    <div class="prices__grid">
+      <article class="plan plan--main reveal" aria-labelledby="plan-month">
+        <svg class="plan__ribbon" viewBox="0 0 28 44" width="22" height="34" aria-hidden="true"><path d="M0 0h28v44l-14-10L0 44z" fill="currentColor"/></svg>
+        <h3 id="plan-month" class="plan__name">Пакет «Месяц»</h3>
+        <p class="plan__price"><span class="nw">20 000 ₽</span></p>
+        <ul class="plan__list">
+          <li>4&nbsp;сессии по&nbsp;60&nbsp;минут, раз в&nbsp;неделю;</li>
+          <li>чат с&nbsp;Евгенией по&nbsp;будням между встречами;</li>
+          <li>задание после каждой встречи;</li>
+          <li>итог месяца: ваш план на&nbsp;следующие 3&nbsp;месяца.</li>
+        </ul>
+        <p class="plan__note">В&nbsp;пакете сессия выходит <span class="nw">5 000 ₽</span> вместо <span class="nw">6 000</span>.</p>
+        <a class="btn btn--main" href="#zapis" data-cta>Записаться на знакомство</a>
+      </article>
+
+      <div class="prices__side reveal">
+        <div class="line-price">
+          <p class="line-price__row"><span class="line-price__name">Знакомство</span><span class="leader" aria-hidden="true"></span><span class="line-price__sum">бесплатно</span></p>
+          <p class="line-price__desc">30&nbsp;минут онлайн: разберём ваш запрос и&nbsp;поймём, подходит ли вам формат.</p>
+        </div>
+        <div class="line-price">
+          <p class="line-price__row"><span class="line-price__name">Разовая сессия</span><span class="leader" aria-hidden="true"></span><span class="line-price__sum nw">6 000 ₽</span></p>
+          <p class="line-price__desc">Одна встреча 60&nbsp;минут на&nbsp;конкретный вопрос.</p>
+        </div>
+        <p class="prices__format">Формат: онлайн, Zoom или Telegram.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="note wrap" aria-label="Важно">
+    <p><strong>Важно.</strong> Коучинг подходит, когда есть хотя&nbsp;бы немного сил идти вперёд. Если вам плохо уже несколько недель подряд, нарушены сон и&nbsp;аппетит, сначала обратитесь к&nbsp;врачу или психотерапевту.</p>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <p class="footer__name">Евгения Фомичёва</p>
+  <p class="footer__meta">коуч, онлайн</p>
+  <p class="footer__year">2026</p>
+</footer>
+
+<!-- Лист снизу -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__scrim" data-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-text" tabindex="-1">
+    <span class="sheet__grip" aria-hidden="true"></span>
+    <p id="sheet-text" class="sheet__text">Запись откроется в&nbsp;<span class="nw">Telegram-боте</span> Евгении. Подключим сразу после запуска.</p>
+    <button class="btn btn--main sheet__ok" type="button" data-close>Понятно</button>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

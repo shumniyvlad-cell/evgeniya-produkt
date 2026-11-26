@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Евгения, выбери свой продукт</title>
+<style>
+  :root{--bg:#EEEEEA;--ink:#111214;--mute:#5E6166;--card:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:1240px;margin:0 auto;padding:64px 24px 80px}
+  h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.035em;font-weight:650;text-wrap:balance}
+  .lead{margin-top:20px;max-width:640px;color:var(--mute);font-size:19px;text-wrap:pretty}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:48px}
+  a.card{position:relative;display:block;border-radius:24px;overflow:hidden;background:#000;color:#fff;text-decoration:none;aspect-ratio:16/10;
+    outline-offset:4px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  a.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  a.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 100%)}
+  .txt{position:absolute;left:28px;right:28px;bottom:24px;z-index:1}
+  .num{font-size:15px;opacity:.8}
+  .name{font-size:clamp(30px,3.4vw,44px);font-weight:650;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+  .sub{font-size:17px;opacity:.9;margin-top:8px;max-width:460px;text-wrap:pretty}
+  .pick{position:absolute;top:20px;left:20px;z-index:1;background:#fff;color:#111;font-size:14px;font-weight:600;border-radius:999px;padding:7px 14px}
+  @media (hover:hover) and (prefers-reduced-motion:no-preference){a.card:hover img{transform:scale(1.04)}a.card:hover{transform:translateY(-3px)}}
+  .foot{margin-top:40px;color:var(--mute);font-size:16px;max-width:720px;text-wrap:pretty}
+  @media (max-width:760px){main{padding:40px 16px 60px}.grid{grid-template-columns:1fr;gap:14px}a.card{aspect-ratio:4/3.4}.txt{left:20px;right:20px;bottom:18px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Евгения, вот четыре варианта. Выбери свой.</h1>
+  <p class="lead">Каждый сайт показывает, как продукт будет выглядеть для клиента. Цены везде одни: разовая сессия 6&nbsp;000&nbsp;₽, пакет «Месяц» 20&nbsp;000&nbsp;₽.</p>
+  <div class="grid">
+    <a class="card" href="tochka/"><img src="tochka/img/tochka-hero-900.webp" alt="" loading="lazy"><div class="txt"><div class="num">Вариант 1</div><div class="name">С мёртвой точки</div><div class="sub">Месяц, чтобы сделать дело, которое откладываете полгода</div></div></a>
+    <a class="card" href="dalshe/"><span class="pick">Ставка Влада</span><img src="dalshe/img/dalshe-hero-900.webp" alt="" loading="lazy"><div class="txt"><div class="num">Вариант 2</div><div class="name">Куда дальше</div><div class="sub">Месяц, чтобы выбрать направление, когда со старым уже закончили</div></div></a>
+    <a class="card" href="batareyka/"><img src="batareyka/img/batareyka-hero-900.webp" alt="" loading="lazy"><div class="txt"><div class="num">Вариант 3</div><div class="name">Батарейка</div><div class="sub">Месяц, чтобы вернуть силы на работу, дом и себя</div></div></a>
+    <a class="card" href="glava/"><img src="glava/img/glava-hero-900.webp" alt="" loading="lazy"><div class="txt"><div class="num">Вариант 4</div><div class="name">Новая глава</div><div class="sub">Месяц для женщин 45+, чтобы найти своё и начать жить для себя</div></div></a>
+  </div>
+  <p class="foot">Это черновики. Открой каждый, полистай с телефона и напиши мне номер варианта, который откликается, и что в нём поменять.</p>
+</main>
+</body>
+</html>
