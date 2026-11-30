@@ -1,58 +1,8 @@
-// Бот с гайдом. Пока пусто, кнопка гайда открывает лист снизу. Запись идёт прямой ссылкой в index.html.
-const GUIDE_LINK = '';
-
 (() => {
   const root = document.documentElement;
   const motion = root.classList.contains('motion');
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-
-  /* ---------- Кнопки записи и лист снизу ---------- */
-  const sheet = $('#sheet');
-  const okBtn = $('.sheet__ok', sheet);
-  let lastBtn = null;
-  let isOpen = false;
-  let hideTimer = 0;
-
-  function openSheet(btn) {
-    if (isOpen) return;
-    isOpen = true;
-    lastBtn = btn;
-    clearTimeout(hideTimer);
-    sheet.hidden = false;
-    // кадр, чтобы transition стартовал с закрытого положения
-    requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('is-open')));
-    history.pushState({ sheet: 1 }, '');
-    okBtn.focus({ preventScroll: true });
-    document.addEventListener('keydown', onKey);
-  }
-
-  function closeSheet(fromPop) {
-    if (!isOpen) return;
-    isOpen = false;
-    sheet.classList.remove('is-open');
-    document.removeEventListener('keydown', onKey);
-    if (motion) hideTimer = setTimeout(() => { sheet.hidden = true; }, 300);
-    else sheet.hidden = true;
-    if (lastBtn) lastBtn.focus({ preventScroll: true });
-    if (!fromPop && history.state && history.state.sheet) history.back();
-  }
-
-  function onKey(e) {
-    if (e.key === 'Escape') { e.preventDefault(); closeSheet(false); }
-    if (e.key === 'Tab') { e.preventDefault(); okBtn.focus(); } // в листе одна кнопка
-  }
-
-  $$('[data-close]', sheet).forEach((el) => el.addEventListener('click', () => closeSheet(false)));
-  window.addEventListener('popstate', () => { if (isOpen) closeSheet(true); });
-
-  $$('[data-cta]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (GUIDE_LINK) window.open(GUIDE_LINK, '_blank', 'noopener');
-      else openSheet(btn);
-    });
-  });
 
   /* ---------- Просмотр дипломов ---------- */
   const viewer = $('#viewer');
