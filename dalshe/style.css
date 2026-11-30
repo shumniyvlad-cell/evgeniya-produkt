@@ -200,18 +200,20 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Кто ведёт ---------- */
 .host { background: var(--paper); padding: 88px 0; }
-.host__grid { display: grid; gap: 48px; }
+.host__grid { display: grid; gap: 36px; }
+.host__photo { margin: 0 calc(var(--gutter) * -1); }
+.host__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .eyebrow { font-size: 15px; font-weight: 600; color: var(--slate); margin-bottom: 10px; }
 .host h2 { font-size: clamp(2.6rem, 10vw, 5rem); letter-spacing: -0.04em; line-height: 0.98; }
 .host__role { font-size: clamp(1.3rem, 4vw, 1.8rem); color: var(--slate); margin-top: 6px; }
-.path { list-style: none; margin: 36px 0 0; padding: 0; position: relative; display: grid; gap: 18px; }
+.path { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 18px; }
 .path::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 4px; background: var(--slate); border-radius: 2px; }
 .path li { position: relative; padding-left: 38px; font-size: 16px; line-height: 1.35; }
 .path li::before { content: ""; position: absolute; left: 0; top: 0.05em; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 4px solid var(--slate); }
 .path li:last-child { font-weight: 600; }
 .path li:last-child::before { border-color: var(--red); background: var(--red); box-shadow: inset 0 0 0 4px var(--paper); }
 .host__quote { margin: 0; font-size: clamp(1.2rem, 2.6vw, 1.55rem); line-height: 1.45; }
-.legend__title { font-size: 17px; letter-spacing: 0; color: var(--slate); margin: 44px 0 4px; }
+.legend__title { font-size: 17px; letter-spacing: 0; color: var(--slate); margin: 0 0 4px; }
 .legend { margin: 0; }
 .legend__item { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .legend__item:last-child { border-bottom: 0; }
@@ -271,6 +273,9 @@ body.is-viewing { overflow: hidden; }
 
 .foot { background: var(--night); color: var(--slate-hi); border-top: 1px solid #2A2D33; }
 .foot__in { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 28px; padding-bottom: 36px; font-size: 15px; }
+
+.foot__link { color: var(--on-dark); padding: 12px 0; margin: -12px 0; text-underline-offset: 4px; }
+.foot__link:hover { color: #fff; }
 
 /* ---------- Лист снизу ---------- */
 .sheet { position: fixed; inset: 0; z-index: 50; }
@@ -334,7 +339,13 @@ body.is-viewing { overflow: hidden; }
   .gift__plate { width: 132px; height: 132px; font-size: 84px; border-radius: 20px; }
 
   .host { padding: 128px 0; }
-  .host__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; }
+  .host__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr auto; grid-template-areas: "photo id" "photo say" "path how"; column-gap: 72px; row-gap: 40px; }
+  .host__id { grid-area: id; }
+  .host__photo { grid-area: photo; margin: 0; }
+  .host__photo img { height: 100%; aspect-ratio: auto; object-position: 58% 0; border-radius: 6px; }
+  .host__say { grid-area: say; align-self: end; }
+  .host__path { grid-area: path; padding-top: 32px; }
+  .host__how { grid-area: how; padding-top: 32px; }
 
   .docs { margin-top: 112px; }
   .docs__title { margin-bottom: 36px; }

@@ -1,5 +1,5 @@
-// Ссылка на Telegram-бот Евгении. Пока пустая, кнопки открывают лист снизу.
-const TG_LINK = '';
+// Бот с гайдом. Пока пусто, кнопка гайда открывает лист снизу. Запись идёт прямой ссылкой в index.html.
+const GUIDE_LINK = '';
 
 (() => {
   const root = document.documentElement;
@@ -49,7 +49,7 @@ const TG_LINK = '';
   $$('[data-cta]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      if (TG_LINK) window.open(TG_LINK, '_blank', 'noopener');
+      if (GUIDE_LINK) window.open(GUIDE_LINK, '_blank', 'noopener');
       else openSheet(btn);
     });
   });
