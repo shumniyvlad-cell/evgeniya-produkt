@@ -54,6 +54,46 @@ const TG_LINK = '';
     });
   });
 
+  /* ---------- Просмотр дипломов ---------- */
+  const viewer = $('#viewer');
+  const docs = $$('[data-doc]');
+  if (viewer && viewer.showModal) {
+    const vImg = $('.viewer__img', viewer);
+    const vTitle = $('.viewer__title', viewer);
+    let cur = 0;
+
+    const show = (i) => {
+      cur = (i + docs.length) % docs.length;
+      const a = docs[cur];
+      vImg.src = a.href;
+      vImg.alt = $('img', a).alt;
+      vTitle.textContent = $('.doc__title', a).textContent;
+    };
+
+    docs.forEach((a, i) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      show(i);
+      viewer.showModal();
+      document.body.classList.add('is-viewing');
+      history.pushState({ viewer: 1 }, '');
+    }));
+
+    // Esc, крестик и «Назад» закрывают просмотр одинаково
+    viewer.addEventListener('close', () => {
+      document.body.classList.remove('is-viewing');
+      docs[cur].focus({ preventScroll: true });
+      if (history.state && history.state.viewer) history.back();
+    });
+    window.addEventListener('popstate', () => { if (viewer.open) viewer.close(); });
+    $('[data-view-close]', viewer).addEventListener('click', () => viewer.close());
+    $$('[data-view-step]', viewer).forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.viewStep))));
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+  }
+
   /* ---------- Табло ---------- */
   const DESTS = ['Своё дело', 'Новая профессия', 'Найм, но другой', 'Партнёрство', 'Пауза и отдых', 'Остаться как есть'];
   const TIMES = [2, 5, 9, 14];
